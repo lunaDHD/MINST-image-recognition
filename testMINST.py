@@ -43,7 +43,7 @@ class CNN(eqx.Module):
 
 key, subkey = jax.random.split(key, 2)
 model = CNN(subkey)
-model = eqx.tree_deserialise_leaves("./mnist image database/MINST_1.3.eqx", model)
+model = eqx.tree_deserialise_leaves("./models/MINST_1.3.eqx", model)
 pred_y = jax.vmap(model)(dummy_x)
 test_pred_y = jnp.take_along_axis(pred_y, jnp.expand_dims(dummy_y, axis=1), axis=1)
 print(dummy_y)
